@@ -4,6 +4,7 @@
     "requires_command": "dpkg",
     "output": [
         "Package: package-name",
+        "Status: install ok installed",
         "Version: 1"
     ],
     "fact": {

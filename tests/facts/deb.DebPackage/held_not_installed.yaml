@@ -1,0 +1,8 @@
+arg: cowsay
+command: "test -f cowsay && case cowsay in *.deb) dpkg -I cowsay ;; *) dpkg -s cowsay 2>/dev/null || true ;; esac || dpkg -s cowsay 2>/dev/null || true"
+requires_command: dpkg
+output: |
+  Package: cowsay
+  Status: hold ok not-installed
+  Architecture: all
+fact: null

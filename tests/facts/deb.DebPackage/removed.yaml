@@ -1,0 +1,14 @@
+arg: wget
+command: "test -f wget && case wget in *.deb) dpkg -I wget ;; *) dpkg -s wget 2>/dev/null || true ;; esac || dpkg -s wget 2>/dev/null || true"
+requires_command: dpkg
+output: |
+  Package: wget
+  Status: deinstall ok config-files
+  Priority: standard
+  Section: web
+  Architecture: amd64
+  Version: 1.25.0-2
+  Config-Version: 1.25.0-2
+  Conffiles:
+   /etc/wgetrc c43064699caf6109f4b3da0405c06ebb
+fact: null

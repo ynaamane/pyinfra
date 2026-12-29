@@ -73,12 +73,15 @@ class DebPackage(FactBase):
     Consequently, archive names such as ``package.deb.old`` and
     ``package.deb~`` cannot be queried as files. Older pyinfra versions tried
     to inspect any existing path as an archive instead.
+
+    A removed package returns ``None``, even if its configuration files remain.
     """
 
     _regexes = {
         "name": rf"^Package:\s+({DEB_PACKAGE_NAME_REGEX})$",
         "version": rf"^Version:\s+({DEB_PACKAGE_VERSION_REGEX})$",
     }
+    _not_installed_regex = r"^Status:\s+\S+\s+\S+\s+(?:config-files|not-installed)$"
 
     @override
     def requires_command(self, package) -> str:
@@ -97,6 +100,8 @@ class DebPackage(FactBase):
 
         for line in output:
             line = line.strip()
+            if re.match(self._not_installed_regex, line):
+                return None
             for key, regex in self._regexes.items():
                 matches = re.match(regex, line)
                 if matches:
