@@ -1,0 +1,10 @@
+args:
+  - file:/srv/repos/somerepo.repo
+kwargs:
+  present: false
+facts:
+  files.File:
+    path=/etc/zypp/repos.d/somerepo.repo:
+      mode: 0
+commands:
+  - rm -f /etc/zypp/repos.d/somerepo.repo

@@ -1,0 +1,10 @@
+args:
+  - Virtualization:containers
+kwargs:
+  present: false
+facts:
+  files.File:
+    path=/etc/zypp/repos.d/Virtualization:containers.repo:
+      mode: 0
+commands:
+  - rm -f /etc/zypp/repos.d/Virtualization:containers.repo

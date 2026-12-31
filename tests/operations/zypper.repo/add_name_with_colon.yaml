@@ -1,0 +1,20 @@
+args:
+  - Virtualization:containers (openSUSE_Tumbleweed)
+  - https://download.opensuse.org/repositories/Virtualization:/containers/openSUSE_Tumbleweed/
+facts:
+  files.File:
+    path=/etc/zypp/repos.d/Virtualization:containers (openSUSE_Tumbleweed).repo: {}
+  files.Directory:
+    path=/etc/zypp/repos.d: true
+    path=/etc/zypp/repos.d/Virtualization:containers (openSUSE_Tumbleweed).repo: null
+commands:
+  - - upload
+    - |
+      [Virtualization:containers (openSUSE_Tumbleweed)]
+      name=Virtualization:containers (openSUSE_Tumbleweed)
+      baseurl=https://download.opensuse.org/repositories/Virtualization:/containers/openSUSE_Tumbleweed/
+      enabled=1
+      gpgcheck=1
+      type=rpm-md
+    - /etc/zypp/repos.d/Virtualization:containers (openSUSE_Tumbleweed).repo
+  - chmod 644 '/etc/zypp/repos.d/Virtualization:containers (openSUSE_Tumbleweed).repo'

@@ -355,7 +355,7 @@ def ensure_yum_repo(
 ):
     url = None
     url_parts = urlparse(name_or_url)
-    if url_parts.scheme:
+    if url_parts.scheme == "file" or (url_parts.scheme and url_parts.netloc):
         url = name_or_url
         name_or_url = url_parts.path.split("/")[-1]
         if name_or_url.endswith(".repo"):
